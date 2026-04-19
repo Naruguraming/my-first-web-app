@@ -9,26 +9,26 @@ type ProfileCardProps = {
 function ProfileCard({ name, role, target }: ProfileCardProps) {
   return (
     <section className="rounded-xl border border-slate-300 bg-white p-4 shadow-sm">
-      <h2 className="text-lg font-semibold text-slate-900">Props preview</h2>
+      <h2 className="text-lg font-semibold text-slate-900">Propsプレビュー</h2>
       <p className="mt-2 text-sm text-slate-700">
-        Name: <span className="font-medium">{name}</span>
+        名前: <span className="font-medium">{name}</span>
       </p>
       <p className="text-sm text-slate-700">
-        Role: <span className="font-medium">{role}</span>
+        役割: <span className="font-medium">{role}</span>
       </p>
       <p className="text-sm text-slate-700">
-        Goal: <span className="font-medium">{target}</span>
+        目標: <span className="font-medium">{target}</span>
       </p>
     </section>
   )
 }
 
 function App() {
-  const [name, setName] = useState('New Engineer')
+  const [name, setName] = useState('新米エンジニア')
   const [count, setCount] = useState(0)
   const [isHighlighted, setIsHighlighted] = useState(false)
 
-  const title = useMemo(() => `${name}'s React + TypeScript sandbox`, [name])
+  const title = useMemo(() => `${name}の React + TypeScript サンドボックス`, [name])
 
   const panelClassName = isHighlighted
     ? 'rounded-2xl border border-indigo-300 bg-indigo-50 p-5 transition'
@@ -40,23 +40,23 @@ function App() {
         <header>
           <h1 className="text-2xl font-bold">{title}</h1>
           <p className="mt-2 text-sm text-slate-700">
-            Edit <code className="rounded bg-slate-200 px-1 py-0.5">src/App.tsx</code> and save to
-            check Hot Module Replacement.
+            <code className="rounded bg-slate-200 px-1 py-0.5">src/App.tsx</code> を編集して保存すると
+            HMR（ホットリロード）で即時に反映されます。
           </p>
         </header>
 
         <ProfileCard
           name={name}
-          role="React + TypeScript learner"
-          target="Build product features with confidence"
+          role="React + TypeScript 学習者"
+          target="自信を持って機能開発できるようになる"
         />
 
         <section className={panelClassName}>
-          <h2 className="text-lg font-semibold">State controls</h2>
+          <h2 className="text-lg font-semibold">State操作</h2>
 
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <label className="flex flex-col text-sm font-medium text-slate-800" htmlFor="name-input">
-              Name input (updates state)
+              名前入力（stateを更新）
               <input
                 id="name-input"
                 className="mt-1 rounded border border-slate-300 px-3 py-2 text-sm"
@@ -67,7 +67,7 @@ function App() {
 
             <div className="rounded border border-slate-300 bg-slate-50 p-3 text-sm">
               <p>
-                Counter value: <span className="font-semibold">{count}</span>
+                カウント値: <span className="font-semibold">{count}</span>
               </p>
               <div className="mt-2 flex gap-2">
                 <button
@@ -82,7 +82,7 @@ function App() {
                   className="rounded bg-slate-200 px-3 py-1.5 hover:bg-slate-300"
                   onClick={() => setCount((previous) => Math.max(previous - 1, 0))}
                 >
-                  -1 (min 0)
+                  -1（最小0）
                 </button>
               </div>
             </div>
@@ -93,7 +93,7 @@ function App() {
             className="mt-4 rounded border border-indigo-400 px-3 py-2 text-sm text-indigo-700 hover:bg-indigo-100"
             onClick={() => setIsHighlighted((previous) => !previous)}
           >
-            Toggle Tailwind style
+            Tailwindスタイル切り替え
           </button>
         </section>
       </div>
